@@ -9,6 +9,7 @@ venv/
 data/
 docs/
 附件/
+附件夹/
 *.xlsx
 *.xls
 
