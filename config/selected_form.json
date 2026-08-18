@@ -1,0 +1,8 @@
+{
+  "billId": "1000000009409461",
+  "deptId": "1000001820989021",
+  "label": "M05-费用报销（无申请）",
+  "ngClick": "!itemThird.externalEntry && jumpBillDetail(itemThird, 'haveID', itemSecond.objectName)",
+  "formName": "个人标准费用事项报销单",
+  "selected_index": 0
+}

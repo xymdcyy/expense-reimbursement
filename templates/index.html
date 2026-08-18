@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>费用报销交互平台</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 顶部导航 -->
+        <header class="app-header">
+            <div class="header-left">
+                <h1>📋 费用报销交互平台</h1>
+                <span class="header-subtitle">FSSC自动化报销系统</span>
+            </div>
+            <div class="header-right">
+                <span class="status-badge" id="chromeStatus">Chrome: 检测中...</span>
+                <span class="env-badge">{{ python_env }}</span>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <!-- 左侧：表单 + 操作区 -->
+            <div class="left-panel">
+                <!-- 报销表单 -->
+                <div class="card form-card">
+                    <div class="card-header">
+                        <h2>📝 新建报销单</h2>
+                    </div>
+                    <div class="card-body">
+                        <form id="reimburseForm">
+                            <div class="form-group">
+                                <label for="name">报销人</label>
+                                <input type="text" id="name" placeholder="姓名或工号" value="李继达" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="type">费用类型</label>
+                                <select id="type" required>
+                                    <option value="通讯费" selected>📞 通讯费</option>
+                                    <option value="招待费用">🍽️ 招待费</option>
+                                    <option value="差旅费用">✈️ 差旅费</option>
+                                    <option value="办公费用">📎 办公费</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="amount">金额 (元)</label>
+                                <input type="number" id="amount" placeholder="100.00" min="0.01" step="0.01" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="summary">摘要 (可选)</label>
+                                <input type="text" id="summary" placeholder="留空自动生成">
+                            </div>
+                            <button type="submit" class="btn-submit" id="submitBtn">
+                                <span class="btn-icon">▶</span>
+                                <span class="btn-text">开始报销</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- 快捷操作 -->
+                <div class="card quick-card">
+                    <div class="card-header">
+                        <h2>⚡ 快捷操作</h2>
+                    </div>
+                    <div class="card-body">
+                        <div class="quick-actions">
+                            <button class="btn-quick" onclick="quickFill('李继达', '通讯费', 100)">
+                                📞 通讯费100元
+                            </button>
+                            <button class="btn-quick" onclick="quickFill('李继达', '招待费用', 200)">
+                                🍽️ 招待费200元
+                            </button>
+                            <button class="btn-quick" onclick="quickFill('李继达', '差旅费用', 300)">
+                                ✈️ 差旅费300元
+                            </button>
+                            <button class="btn-quick" onclick="quickFill('李继达', '办公费用', 100)">
+                                📎 办公费100元
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 发票信息 -->
+                <div class="card invoice-card">
+                    <div class="card-header">
+                        <h2>📄 可用发票</h2>
+                        <button class="btn-sm" onclick="refreshInvoices()">🔄 刷新</button>
+                    </div>
+                    <div class="card-body" id="invoiceList">
+                        <div class="loading-text">加载中...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 右侧：日志区 -->
+            <div class="right-panel">
+                <div class="card log-card">
+                    <div class="card-header">
+                        <h2>📜 执行日志</h2>
+                        <div class="log-actions">
+                            <span class="task-status" id="taskStatus">就绪</span>
+                            <button class="btn-sm" onclick="clearLog()">🧹 清空</button>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="progress-bar" id="progressBar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="log-container" id="logContainer">
+                            <div class="log-placeholder">等待操作...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,392 @@
+/* ========== 全局 ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    background: #f0f2f5;
+    color: #1a1a2e;
+    min-height: 100vh;
+}
+
+.app-container {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ========== 顶部导航 ========== */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 24px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 12px;
+    color: white;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.header-left h1 {
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.header-subtitle {
+    font-size: 13px;
+    opacity: 0.7;
+    padding: 3px 10px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 20px;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.status-badge, .env-badge {
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.1);
+}
+
+.status-badge.online {
+    background: #27ae60;
+    color: white;
+}
+
+.status-badge.offline {
+    background: #e74c3c;
+    color: white;
+}
+
+/* ========== 主布局 ========== */
+.app-body {
+    display: grid;
+    grid-template-columns: 420px 1fr;
+    gap: 20px;
+}
+
+/* ========== 卡片通用 ========== */
+.card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 20px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.card-header h2 {
+    font-size: 15px;
+    font-weight: 600;
+    color: #1a1a2e;
+}
+
+.card-body {
+    padding: 20px;
+}
+
+/* ========== 表单 ========== */
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+    margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 14px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fafafa;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #4a6cf7;
+    box-shadow: 0 0 0 3px rgba(74,108,247,0.1);
+    background: white;
+}
+
+.btn-submit {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(135deg, #4a6cf7 0%, #6c5ce7 100%);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s, box-shadow 0.2s;
+    margin-top: 4px;
+}
+
+.btn-submit:hover {
+    box-shadow: 0 4px 16px rgba(74,108,247,0.3);
+    transform: translateY(-1px);
+}
+
+.btn-submit:active {
+    transform: translateY(0);
+}
+
+.btn-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.btn-submit.running {
+    background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+}
+
+/* ========== 快捷操作 ========== */
+.quick-actions {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.btn-quick {
+    padding: 10px 12px;
+    background: #f8f9ff;
+    border: 1px solid #e8e8ff;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 13px;
+    transition: all 0.2s;
+    color: #4a6cf7;
+    text-align: center;
+}
+
+.btn-quick:hover {
+    background: #4a6cf7;
+    color: white;
+    border-color: #4a6cf7;
+}
+
+/* ========== 发票列表 ========== */
+.invoice-item {
+    padding: 8px 12px;
+    background: #f8f9fa;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    font-size: 12px;
+    word-break: break-all;
+    color: #555;
+    border-left: 3px solid #4a6cf7;
+}
+
+.invoice-item .label {
+    color: #999;
+    font-size: 11px;
+}
+
+.invoice-empty {
+    color: #999;
+    font-size: 13px;
+    text-align: center;
+    padding: 16px;
+}
+
+.loading-text {
+    color: #999;
+    font-size: 13px;
+    text-align: center;
+}
+
+.btn-sm {
+    padding: 4px 12px;
+    font-size: 12px;
+    background: #f0f0f0;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-sm:hover {
+    background: #e0e0e0;
+}
+
+/* ========== 日志区 ========== */
+.log-card {
+    display: flex;
+    flex-direction: column;
+    height: calc(100vh - 120px);
+}
+
+.log-card .card-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+}
+
+.log-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.task-status {
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: #f0f0f0;
+    color: #666;
+}
+
+.task-status.running {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+
+.task-status.completed {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+
+.task-status.failed {
+    background: #fbe9e7;
+    color: #c62828;
+}
+
+/* 进度条 */
+.progress-bar {
+    height: 3px;
+    background: #f0f0f0;
+    position: relative;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #4a6cf7, #6c5ce7);
+    width: 0%;
+    transition: width 0.3s ease;
+    border-radius: 0 2px 2px 0;
+}
+
+/* 日志容器 */
+.log-container {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px 20px;
+    font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    background: #1a1a2e;
+    color: #e0e0e0;
+}
+
+.log-placeholder {
+    color: #666;
+    text-align: center;
+    padding: 40px;
+    font-size: 14px;
+}
+
+.log-line {
+    white-space: pre-wrap;
+    word-break: break-all;
+    animation: fadeIn 0.2s ease;
+}
+
+.log-line.system {
+    color: #74b9ff;
+}
+
+.log-line.success {
+    color: #55efc4;
+}
+
+.log-line.error {
+    color: #ff7675;
+}
+
+.log-line.phase {
+    color: #fdcb6e;
+    font-weight: bold;
+}
+
+.log-line.step {
+    color: #a29bfe;
+}
+
+/* ========== 动画 ========== */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+.running .btn-icon {
+    animation: pulse 1s infinite;
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 1024px) {
+    .app-body {
+        grid-template-columns: 1fr;
+    }
+    .log-card {
+        height: 500px;
+    }
+}
+
+@media (max-width: 600px) {
+    .app-container {
+        padding: 10px;
+    }
+    .app-header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    .quick-actions {
+        grid-template-columns: 1fr;
+    }
+}
