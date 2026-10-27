@@ -9,7 +9,7 @@
 使用方法：
   1. 脚本自动启动Chrome（带调试端口，复用默认Profile登录态）
   2. 首次运行需手动登录FSSC系统
-  3. 运行: python full_automation.py [excel_file_path] [--person-id ID] [--invoice PATH] [--attachment PATH]
+  3. 运行: uv run python full_automation.py [excel_file_path] [--person-id ID] [--invoice PATH] [--attachment PATH]
 """
 import time
 import os
@@ -1850,8 +1850,8 @@ def step4_upload_excel(page, file_path):
 
                         // 假阳性防护（2026-08-14 验收发现）：弹窗标题"导入成功提示"含"导入成功"，
                         // 但内容可能是"0条导入成功，N条导入失败"。按条数解析。
-                        const succMatch = text.match(/(\d+)\s*条?数据?导入成功/);
-                        const failMatch = text.match(/(\d+)\s*条?数据?导入失败/);
+                        const succMatch = text.match(/(\\d+)\\s*条?数据?导入成功/);
+                        const failMatch = text.match(/(\\d+)\\s*条?数据?导入失败/);
                         const succCount = succMatch ? parseInt(succMatch[1]) : null;
                         const failCount = failMatch ? parseInt(failMatch[1]) : 0;
                         info.succCount = succCount;

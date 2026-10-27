@@ -6,30 +6,25 @@
 
 ## 1. Python 环境
 
-需要 Python 3.9+。
+工作区统一由 uv 管理（Python 3.12，`D:\代码\.venv`）。本技能**不需要**单独建 venv，依赖已在工作区 `pyproject.toml` 中。
 
 ### 1.1 快速检测
 
 ```powershell
-Get-Command python, py, python3, pip, uv -ErrorAction SilentlyContinue | Select-Object Name, Source
+$env:Path = "C:\Users\yiming7.xu\.local\bin;$env:Path"
+uv --version
+uv run python -c "import msoffcrypto, pandas, openpyxl, playwright; print('env OK')"
 ```
 
-### 1.2 pip 安装（推荐）
+### 1.2 安装/更新依赖
 
 ```powershell
-cd <skill文件夹路径>
-python -m venv venv
-.\venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m playwright install chromium
+# 在工作区根目录 D:\代码 执行；缺包用 uv add，不要用 pip
+uv sync
+uv run python -m playwright install chromium   # 浏览器二进制（跨项目共用）
 ```
 
-### 1.3 uv 安装
-
-```powershell
-uv run python -m pip install -r requirements.txt
-uv run python -m playwright install chromium
-```
+> 本机裸 `python` 不在 PATH，任何 `python xxx.py` 都会失败，统一用 `uv run python xxx.py`。
 
 ## 2. Chrome 浏览器
 

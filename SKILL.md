@@ -113,7 +113,7 @@ expense-reimbursement-flow/
 `--name/--type/--amount/--summary` 可重复传入，每行一组：
 
 ```powershell
-python scripts/fill_expense.py --name "徐一鸣" --type "招待费用" --amount 500 --name "李继达" --type "差旅费用" --amount 300
+uv run python scripts/fill_expense.py --name "徐一鸣" --type "招待费用" --amount 500 --name "李继达" --type "差旅费用" --amount 300
 ```
 
 - 输出 `多人报销_YYYYMMDD.xlsx`（费用明细区每行一条）
@@ -283,11 +283,11 @@ btn.dispatchEvent(new MouseEvent('click', {bubbles: true}));
 
 ```powershell
 # 通用费用（单行）
-python scripts/fill_expense.py --name "姓名" --type "招待费用" --amount 522 --summary "财务部招待费用报销"
+uv run python scripts/fill_expense.py --name "姓名" --type "招待费用" --amount 522 --summary "财务部招待费用报销"
 # 通用费用（多行，n人n种费用）
-python scripts/fill_expense.py --name "徐一鸣" --type "招待费用" --amount 500 --name "李继达" --type "差旅费用" --amount 300
+uv run python scripts/fill_expense.py --name "徐一鸣" --type "招待费用" --amount 500 --name "李继达" --type "差旅费用" --amount 300
 # 通讯费
-python scripts/communication/fill_expense.py --name "姓名" --type "通讯费" --amount 100
+uv run python scripts/communication/fill_expense.py --name "姓名" --type "通讯费" --amount 100
 ```
 
 **fill_expense.py 参数**：
@@ -308,10 +308,10 @@ python scripts/communication/fill_expense.py --name "姓名" --type "通讯费" 
 
 ```powershell
 # 通用费用
-python scripts/full_automation.py "output\{文件名}.xlsx" --person-id {工号}
+uv run python scripts/full_automation.py "output\{文件名}.xlsx" --person-id {工号}
 
 # 通讯费
-python scripts/communication/full_automation.py "output\{文件名}.xlsx" --person-id {工号} --amount {金额}
+uv run python scripts/communication/full_automation.py "output\{文件名}.xlsx" --person-id {工号} --amount {金额}
 ```
 
 **full_automation.py 参数**：

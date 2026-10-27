@@ -17,7 +17,7 @@
 使用方法：
   1. 脚本自动启动Chrome（带调试端口，复用默认Profile登录态）
   2. 首次运行需手动登录FSSC系统并打开入口页面
-  3. 运行: python full_automation.py [excel_file_path] [--person-id ID] [--invoice PATH] [--attachment PATH]
+  3. 运行: uv run python full_automation.py [excel_file_path] [--person-id ID] [--invoice PATH] [--attachment PATH]
 """
 import time
 import os
@@ -1518,7 +1518,7 @@ def step7_wait_apportion(page, timeout=20):
                 if (row) {
                     const inp = row.querySelector('input');
                     if (inp && !inp.value.trim()) {
-                        missing.push(text.replace(/\*/g, '').trim());
+                        missing.push(text.replace(/\\*/g, '').trim());
                     }
                 }
             }
@@ -2692,7 +2692,7 @@ def main():
 
     if not file_path:
         print("未找到Excel文件。请先运行 fill_expense.py 生成费用单据，或通过参数指定文件路径：")
-        print("  python full_automation.py <excel文件路径> --person-id <人员编号>")
+        print("  uv run python full_automation.py <excel文件路径> --person-id <人员编号>")
         sys.exit(1)
 
     if not os.path.exists(file_path):
