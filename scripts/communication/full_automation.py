@@ -29,7 +29,7 @@ SKILL_DIR = os.path.join(SCRIPT_DIR, '..', '..')
 
 CDP_URL = 'http://127.0.0.1:9222'
 CDP_PORT = 9222
-CHROME_PATH = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
+CHROME_PATH = r'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 SHARED_OUTPUT_DIR = os.path.join(SKILL_DIR, 'output')
 SCREENSHOT_DIR = os.path.join(SHARED_OUTPUT_DIR, 'screenshots')
 OUTPUT_DIR = SHARED_OUTPUT_DIR

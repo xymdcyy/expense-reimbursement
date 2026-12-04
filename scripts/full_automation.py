@@ -38,7 +38,7 @@ SKILL_DIR = os.path.join(SCRIPT_DIR, '..')
 
 CDP_URL = 'http://127.0.0.1:9222'
 CDP_PORT = 9222
-CHROME_PATH = r'C:\Program Files\Google\Chrome\Application\chrome.exe'
+CHROME_PATH = r'/Applications/Google Chrome.app/Contents/MacOS/Google Chrome'
 SCREENSHOT_DIR = os.path.join(SKILL_DIR, 'output', 'screenshots')
 OUTPUT_DIR = os.path.join(SKILL_DIR, 'output')
 
